@@ -18,7 +18,37 @@ st.set_page_config(
 # Gemini API 設定
 # ==============================
 MODEL_NAME = "gemini-3.8-flash"
+def test_gemini_connection():
+    api_key = st.secrets.get("GEMINI_API_KEY", "")
 
+    if not api_key:
+        return "找不到 GEMINI_API_KEY"
+
+    url = "https://generativelanguage.googleapis.com/v1beta/models"
+
+    request = urllib.request.Request(
+        url,
+        headers={"x-goog-api-key": api_key}
+    )
+
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            data = json.loads(response.read().decode("utf-8"))
+
+            models = [
+                model["name"]
+                for model in data.get("models", [])
+                if "generateContent" in model.get("supportedGenerationMethods", [])
+            ]
+
+            return "連線成功！可用模型：" + ", ".join(models[:10])
+
+    except Exception as e:
+        return f"連線失敗：{e}"
+        if st.sidebar.button("🔍 測試 Gemini API 連線"):
+    with st.spinner("正在測試 API 連線..."):
+        result = test_gemini_connection()
+    st.sidebar.info(result)
 SYSTEM_PROMPT = """
 你是一位熟悉臺灣國小教育現場的教師溝通文字助理。
 你的任務是協助教師撰寫家長通知、學生事件說明及親師溝通文字。
@@ -33,10 +63,7 @@ SYSTEM_PROMPT = """
 7. 優先提供可直接複製使用的完整文字。
 8. 不要輸出冗長的分析過程。
 """
-if st.sidebar.button("🔍 測試 Gemini API 連線"):
-    with st.spinner("正在測試 API 連線..."):
-        result = test_gemini_connection()
-    st.sidebar.info(result)
+
 def generate_text(prompt):
     api_key = st.secrets.get("GEMINI_API_KEY", "")
 
