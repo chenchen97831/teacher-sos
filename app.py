@@ -14,7 +14,7 @@ st.set_page_config(
 # ==============================
 # Gemini API 設定
 # ==============================
-MODEL_NAME = "AQ.Ab8RN6JHuUIzi0tXMVyr07Bz036pa-IvSba9Zn7fGHtAAkb5Cg"
+MODEL_NAME = "gemini-3.8-flash"
 
 SYSTEM_PROMPT = """
 你是一位熟悉臺灣國小教育現場的教師溝通文字助理。
@@ -32,7 +32,7 @@ SYSTEM_PROMPT = """
 """
 
 def generate_text(prompt):
-    api_key = st.secrets.get("AQ.Ab8RN6JHuUIzi0tXMVyr07Bz036pa-IvSba9Zn7fGHtAAkb5Cg", "")
+    api_key = st.secrets.get("GEMINI_API_KEY", "")
 
     if not api_key:
         st.error("尚未設定 Gemini API Key，請稍後完成部署設定。")
