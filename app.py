@@ -45,7 +45,9 @@ def test_gemini_connection():
 
     except Exception as e:
         return f"連線失敗：{e}"
-        if st.sidebar.button("🔍 測試 Gemini API 連線"):
+
+
+if st.sidebar.button("🔍 測試 Gemini API 連線"):
     with st.spinner("正在測試 API 連線..."):
         result = test_gemini_connection()
     st.sidebar.info(result)
