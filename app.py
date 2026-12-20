@@ -1,6 +1,7 @@
 
 import streamlit as st
 from google import genai
+from google.genai import types
 
 # ==============================
 # 網頁基本設定
@@ -41,14 +42,15 @@ def generate_text(prompt):
     try:
         client = genai.Client(api_key=api_key)
 
-        response = client.interactions.create(
-            model=MODEL_NAME,
-            system_instruction=SYSTEM_PROMPT,
-            input=prompt,
-            store=False
-        )
+        response = client.models.generate_content(
+    model=MODEL_NAME,
+    contents=prompt,
+    config=types.GenerateContentConfig(
+        system_instruction=SYSTEM_PROMPT
+    )
+)
 
-        return response.output_text
+return response.text
 
     except Exception as e:
         st.error(f"生成失敗，請稍後再試。錯誤訊息：{e}")
