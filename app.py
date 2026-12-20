@@ -17,7 +17,7 @@ st.set_page_config(
 # ==============================
 # Gemini API 設定
 # ==============================
-MODEL_NAME = "gemini-2.5-flash"
+MODEL_NAME = "gemini-3.5-flash-lite"
 def test_gemini_connection():
     api_key = st.secrets.get("GEMINI_API_KEY", "")
 
