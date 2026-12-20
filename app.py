@@ -43,6 +43,23 @@ def generate_text(prompt):
         client = genai.Client(api_key=api_key)
 
         response = client.models.generate_content(
+            model=MODEL_NAME,
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                system_instruction=SYSTEM_PROMPT
+            )
+        )
+
+        return response.text
+
+    except Exception as e:
+        st.error(f"生成失敗，請稍後再試。錯誤訊息：{e}")
+        return None
+
+    try:
+        client = genai.Client(api_key=api_key)
+
+        response = client.models.generate_content(
     model=MODEL_NAME,
     contents=prompt,
     config=types.GenerateContentConfig(
