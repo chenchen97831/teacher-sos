@@ -32,7 +32,7 @@ SYSTEM_PROMPT = """
 """
 
 def generate_text(prompt):
-    api_key = st.secrets.get("GEMINI_API_KEY", "")
+    api_key = st.secrets.get("AQ.Ab8RN6JHuUIzi0tXMVyr07Bz036pa-IvSba9Zn7fGHtAAkb5Cg", "")
 
     if not api_key:
         st.error("尚未設定 Gemini API Key，請稍後完成部署設定。")
